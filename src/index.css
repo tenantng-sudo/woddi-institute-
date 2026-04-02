@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+  
+  --color-magenta: #D4006A;
+  --color-magenta-dark: #a0004f;
+  --color-magenta-light: #fce8f3;
+  
+  --color-lemon: #7CB518;
+  --color-lemon-dark: #5a8a10;
+  --color-lemon-light: #edf7db;
+  
+  --color-gold: #C9A84C;
+  --color-gold-light: #f5edd8;
+  
+  --color-bg: #f8f5f0;
+  --color-surface: #ffffff;
+  --color-border: #e4ddd6;
+}
+
+@layer base {
+  body {
+    @apply font-body bg-bg text-[#1a1209] antialiased;
+  }
+  
+  h1, h2, h3, h4, .font-display {
+    @apply font-display;
+  }
+}
+
+.pathway-banner-gmn {
+  background: linear-gradient(135deg, #D4006A, #a0004f);
+}
+
+.pathway-banner-nnn {
+  background: linear-gradient(135deg, #7CB518, #4a7009);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.7s ease both;
+}

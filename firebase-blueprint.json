@@ -1,0 +1,74 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A user of the WODDI Institute platform.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Full name of the user" },
+        "email": { "type": "string", "format": "email", "description": "Email address" },
+        "role": { "type": "string", "enum": ["admin", "student", "tutor"], "description": "User role" },
+        "pathway": { "type": "string", "enum": ["gmn", "nnn"], "description": "Learning pathway" },
+        "location": { "type": "string", "description": "City and Country" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Account creation date" }
+      },
+      "required": ["name", "email", "role"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "A learning course within the WODDI Institute.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "phase": { "type": "string", "enum": ["rooting", "blueprint", "skills"] },
+        "track": { "type": "string", "enum": ["digital", "handson"] },
+        "level": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "thumbnail": { "type": "string" }
+      },
+      "required": ["title", "phase", "track", "level"]
+    },
+    "MentorshipRequest": {
+      "title": "MentorshipRequest",
+      "description": "A request for mentorship from a student.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "tutorId": { "type": "string" },
+        "tutorName": { "type": "string" },
+        "category": { "type": "string", "enum": ["personal", "financial", "marital", "career", "other"] },
+        "status": { "type": "string", "enum": ["pending", "active", "completed"] },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "status", "message"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "User" },
+      "description": "User profile data"
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "Course" },
+      "description": "Course information"
+    },
+    "/mentorship_requests/{requestId}": {
+      "schema": { "$ref": "MentorshipRequest" },
+      "description": "Mentorship requests"
+    },
+    "/quizzes/{quizId}": {
+      "schema": "Quiz",
+      "description": "Course quizzes"
+    },
+    "/progress/{progressId}": {
+      "schema": "UserProgress",
+      "description": "Student course progress"
+    },
+    "/support_tickets/{ticketId}": {
+      "schema": "SupportTicket",
+      "description": "Support and helpline tickets"
+    }
+  }
+}
